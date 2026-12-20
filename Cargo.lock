@@ -280,8 +280,9 @@ dependencies = [
 
 [[package]]
 name = "dav-server"
-version = "0.12.0"
-source = "git+https://github.com/messense/dav-server-rs?rev=3ae94e06a72fb153c8a581ac40b2205591544f35#3ae94e06a72fb153c8a581ac40b2205591544f35"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2565e087a60a7f53dc1ef80412a969e8a1c6e7c918391785cbdf02a12f67154"
 dependencies = [
  "bytes",
  "chrono",
