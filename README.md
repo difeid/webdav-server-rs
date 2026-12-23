@@ -1,7 +1,9 @@
 # WEBDAVD
 
 > [!TIP]  
-> [ArcticLampyrid/webdavd-rs](https://github.com/ArcticLampyrid/webdavd-rs) is a fork of [miquels/webdav-server-rs](https://github.com/miquels/webdav-server-rs) that brings a modernized codebase, bug fixes, and new features.
+> This repository packages [ArcticLampyrid/webdavd-rs](https://github.com/ArcticLampyrid/webdavd-rs) as the Docker image [difeid/webdav-server-rs](https://hub.docker.com/r/difeid/webdav-server-rs). It adds only the Dockerfile, the image build and the default configuration; the server code comes from upstream unchanged. See [Docker Usage](#docker-usage).
+>
+> [ArcticLampyrid/webdavd-rs](https://github.com/ArcticLampyrid/webdavd-rs) is a fork of [miquels/webdav-server-rs](https://github.com/miquels/webdav-server-rs) that brings a modernized codebase, bug fixes, and new features. Report server bugs there.
 
 An implementation of a webdav server with support for user accounts,
 and switching uid/gid to those users accounts. That last feature
@@ -53,6 +55,22 @@ Cargo features:
 See the [example webdavd.toml file](webdavd.toml)
 
 There is also an [example nginx proxy](examples/nginx-proxy.conf) configuration.
+
+## Docker Usage.
+
+The [difeid/webdav-server-rs](https://hub.docker.com/r/difeid/webdav-server-rs)
+image runs `webdavd` with the configuration file `/config/webdav-server.toml`.
+The image contains a copy of [webdavd.toml](webdavd.toml) there. To use your
+own configuration, mount a directory with a `webdav-server.toml` file at
+`/config`. Mount your data directory with `-v` and publish the port with `-p`:
+
+```sh
+docker run -d \
+  -p 4918:4918 \
+  -v /path/to/data:/var/www/html \
+  -v /path/to/config:/config \
+  difeid/webdav-server-rs:latest
+```
 
 ## Notes.
 
